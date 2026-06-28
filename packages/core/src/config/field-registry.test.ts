@@ -122,7 +122,7 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
     expect(allowlisted).toEqual([]);
   });
 
-  test('user-strict fields cover appearance.preview.autoOpen + appearance.theme + editor.wordWrap', () => {
+  test('user-strict fields cover appearance.preview.autoOpen + appearance.theme + appearance.typography.* + editor.wordWrap', () => {
     const leaves: { path: string[]; schema: unknown }[] = [];
     walkLeaves(ConfigSchema, [], leaves);
     const userStrict = leaves
@@ -132,6 +132,8 @@ describe('ConfigSchema coverage (NR3 — every leaf has fieldRegistry metadata)'
     expect(userStrict).toEqual([
       'appearance.preview.autoOpen',
       'appearance.theme',
+      'appearance.typography.fontFamily',
+      'appearance.typography.fontSize',
       'editor.wordWrap',
     ]);
   });

@@ -47,6 +47,30 @@ export const ConfigSchema = z.looseObject({
             "Editor color theme: 'light', 'dark', or 'system' (follow the OS). A personal preference (user scope) — not shared with the project.",
         })
         .optional(),
+      typography: z
+        .looseObject({
+          fontFamily: z
+            .enum(['sans', 'serif', 'mono'])
+            .register(fieldRegistry, {
+              scope: 'user',
+              agentSettable: false,
+              defaultScope: 'user',
+              description:
+                "Rendered markdown font family: 'sans', 'serif', or 'mono'. A personal preference (user scope) — not shared with the project.",
+            })
+            .default('sans'),
+          fontSize: z
+            .enum(['small', 'medium', 'large', 'extra-large'])
+            .register(fieldRegistry, {
+              scope: 'user',
+              agentSettable: false,
+              defaultScope: 'user',
+              description:
+                "Rendered markdown font size: 'small', 'medium', 'large', or 'extra-large'. A personal preference (user scope) — not shared with the project.",
+            })
+            .default('medium'),
+        })
+        .default({ fontFamily: 'sans', fontSize: 'medium' }),
       preview: z
         .looseObject({
           autoOpen: z
@@ -76,7 +100,10 @@ export const ConfigSchema = z.looseObject({
         })
         .optional(),
     })
-    .default({ preview: { autoOpen: true } }),
+    .default({
+      typography: { fontFamily: 'sans', fontSize: 'medium' },
+      preview: { autoOpen: true },
+    }),
   editor: z
     .looseObject({
       wordWrap: z

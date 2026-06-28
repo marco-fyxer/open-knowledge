@@ -260,6 +260,35 @@
   --animate-settings-flash: settings-flash 600ms ease-out;
 }
 
+:root {
+  --ok-document-font-family: var(--font-sans);
+  --ok-document-font-size: 1rem;
+  --ok-document-line-height: 1.7;
+}
+
+:root[data-ok-typography-font-family="serif"] {
+  --ok-document-font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root[data-ok-typography-font-family="mono"] {
+  --ok-document-font-family: var(--font-mono);
+}
+
+:root[data-ok-typography-font-size="small"] {
+  --ok-document-font-size: 0.9375rem;
+  --ok-document-line-height: 1.65;
+}
+
+:root[data-ok-typography-font-size="large"] {
+  --ok-document-font-size: 1.0625rem;
+  --ok-document-line-height: 1.72;
+}
+
+:root[data-ok-typography-font-size="extra-large"] {
+  --ok-document-font-size: 1.125rem;
+  --ok-document-line-height: 1.75;
+}
+
 /* Push-mode pulse hint — plays once when an in-sidebar action (file pick,
    wiki-link follow) lands while the sidebar is open at small width.
    Honors prefers-reduced-motion. The selector targets the SidebarInset's
@@ -891,7 +920,9 @@
 .ProseMirror {
   outline: none;
   min-height: 200px;
-  line-height: 1.7;
+  font-family: var(--ok-document-font-family);
+  font-size: var(--ok-document-font-size);
+  line-height: var(--ok-document-line-height);
   /* Extend hit area into left margin so the gap between text and the drag handle
      does not prematurely hide it. padding-left compensates so text is unchanged. */
   margin-left: -2.5rem;
@@ -910,6 +941,8 @@
    beats the unlayered base rule above; a Tailwind `min-h-0` utility would not. */
 .ProseMirror.composer-prosemirror {
   min-height: 0;
+  font-family: inherit;
+  font-size: inherit;
   line-height: 1.5;
   margin-left: 0;
   padding-left: 0;

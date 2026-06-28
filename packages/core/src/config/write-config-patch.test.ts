@@ -272,6 +272,33 @@ describe('writeConfigPatch — user scope', () => {
       if (existsSync(home)) rmSync(home, { recursive: true, force: true });
     }
   });
+
+  test('writes appearance.typography to user config', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'ok-write-config-patch-home-'));
+    try {
+      const result = await writeConfigPatch({
+        cwd: testDir,
+        scope: 'user',
+        patch: { appearance: { typography: { fontFamily: 'serif', fontSize: 'large' } } },
+        homedirOverride: home,
+      });
+
+      expect(result.ok).toBe(true);
+      if (!result.ok) throw new Error('expected success');
+      expect(result.appliedPaths).toContain('appearance.typography.fontFamily');
+      expect(result.appliedPaths).toContain('appearance.typography.fontSize');
+      expect(result.effective.appearance?.typography?.fontFamily).toBe('serif');
+      expect(result.effective.appearance?.typography?.fontSize).toBe('large');
+
+      const onDisk = readFileSync(userConfigPath(home), 'utf-8');
+      expect(onDisk).toContain('appearance:');
+      expect(onDisk).toContain('typography:');
+      expect(onDisk).toContain('fontFamily: serif');
+      expect(onDisk).toContain('fontSize: large');
+    } finally {
+      if (existsSync(home)) rmSync(home, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('writeConfigPatch — validation failures', () => {

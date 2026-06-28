@@ -115,6 +115,29 @@ describe('bindConfigDoc — patch()', () => {
     binding.dispose();
   });
 
+  test('writes appearance.typography to empty Y.Text + returns effective config', () => {
+    const binding = bindConfigDoc(provider, 'user');
+    const result = binding.patch({
+      appearance: { typography: { fontFamily: 'serif', fontSize: 'large' } },
+    });
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('expected ok');
+    expect(result.appliedPaths).toEqual([
+      'appearance.typography.fontFamily',
+      'appearance.typography.fontSize',
+    ]);
+    expect(result.effective.appearance?.typography?.fontFamily).toBe('serif');
+    expect(result.effective.appearance?.typography?.fontSize).toBe('large');
+
+    const ytext = doc.getText('source').toString();
+    expect(ytext).toContain('appearance:');
+    expect(ytext).toContain('typography:');
+    expect(ytext).toContain('fontFamily: serif');
+    expect(ytext).toContain('fontSize: large');
+    binding.dispose();
+  });
+
   test('updates existing field + preserves comments via yaml@2 Document', () => {
     const initial = '# Project config\ncontent:\n  dir: old # original\n';
     doc.getText('source').insert(0, initial);

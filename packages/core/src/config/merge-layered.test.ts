@@ -84,6 +84,22 @@ describe('mergeLayered — scope-aware leaf short-circuits', () => {
     expect(merged.editor?.wordWrap).toBe(false);
   });
 
+  test("scope: 'user' (appearance.typography.*) returns user preferences even when other layers differ", () => {
+    const user = makeConfig({
+      appearance: { typography: { fontFamily: 'serif', fontSize: 'large' } },
+    });
+    const project = makeConfig({
+      appearance: { typography: { fontFamily: 'mono', fontSize: 'small' } },
+    });
+    const projectLocal = makeConfig({
+      appearance: { typography: { fontFamily: 'sans', fontSize: 'extra-large' } },
+    });
+
+    const merged = mergeLayered(user, project, projectLocal);
+    expect(merged.appearance?.typography?.fontFamily).toBe('serif');
+    expect(merged.appearance?.typography?.fontSize).toBe('large');
+  });
+
   test("scope: 'project' (content.dir) returns project, ignoring project-local", () => {
     const user = makeConfig({ content: { dir: './user' } });
     const project = makeConfig({ content: { dir: './project' } });

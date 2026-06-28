@@ -19,6 +19,7 @@ import { buildAuthToken } from './auth-token';
 import { ConfigContext, type ConfigContextValue } from './config-context';
 import { useServerInstanceId } from './server-instance-store';
 import { useApplyConfigTheme } from './use-apply-config-theme';
+import { useApplyConfigTypography } from './use-apply-config-typography';
 
 export { useConfigContext } from './config-context';
 
@@ -226,6 +227,7 @@ export function ConfigProvider({
 
   const themeValue = merged?.appearance?.theme;
   useApplyConfigTheme(themeValue);
+  useApplyConfigTypography(merged?.appearance?.typography);
 
   useThemeBridge(
     typeof window !== 'undefined' ? window.okDesktop : undefined,

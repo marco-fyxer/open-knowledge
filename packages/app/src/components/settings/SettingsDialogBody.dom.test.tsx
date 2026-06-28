@@ -65,6 +65,25 @@ describe('SettingsDialogBody preferences runtime', () => {
     expect(field).toBeTruthy();
     expect(field?.querySelector('[role="switch"]')?.getAttribute('aria-checked')).toBe('true');
 
+    expect(screen.getByText('Document font')).toBeDefined();
+    expect(screen.getByText('Font family for rendered markdown documents.')).toBeDefined();
+    const fontFamilyField = container.querySelector(
+      '[data-field="appearance.typography.fontFamily"]',
+    );
+    expect(fontFamilyField).toBeTruthy();
+    expect(within(fontFamilyField as HTMLElement).getByText('sans')).toBeDefined();
+    expect(within(fontFamilyField as HTMLElement).getByText('serif')).toBeDefined();
+    expect(within(fontFamilyField as HTMLElement).getByText('mono')).toBeDefined();
+
+    expect(screen.getByText('Document size')).toBeDefined();
+    expect(screen.getByText('Text size for rendered markdown documents.')).toBeDefined();
+    const fontSizeField = container.querySelector('[data-field="appearance.typography.fontSize"]');
+    expect(fontSizeField).toBeTruthy();
+    expect(within(fontSizeField as HTMLElement).getByText('small')).toBeDefined();
+    expect(within(fontSizeField as HTMLElement).getByText('medium')).toBeDefined();
+    expect(within(fontSizeField as HTMLElement).getByText('large')).toBeDefined();
+    expect(within(fontSizeField as HTMLElement).getByText('extra-large')).toBeDefined();
+
     expect(screen.getByText('Open preview when agent edits')).toBeDefined();
     expect(
       screen.getByText(
@@ -99,6 +118,39 @@ describe('SettingsDialogBody preferences runtime', () => {
       expect(patches).toEqual([{ editor: { wordWrap: false } }]);
     });
     expect(wordWrapSwitch.getAttribute('aria-checked')).toBe('false');
+  });
+
+  test('commits appearance.typography changes through binding.patch', async () => {
+    const user = userEvent.setup();
+    const { binding, patches } = makeBinding();
+    const { container } = render(
+      <TooltipProvider>
+        <SettingsDialogBody
+          activeId="preferences"
+          userBinding={binding}
+          okignoreBinding={null}
+          okignoreSynced={false}
+        />
+      </TooltipProvider>,
+    );
+
+    const fontFamilyField = container.querySelector(
+      '[data-field="appearance.typography.fontFamily"]',
+    );
+    if (!fontFamilyField) throw new Error('appearance.typography.fontFamily field not rendered');
+    await user.click(within(fontFamilyField as HTMLElement).getByText('serif'));
+
+    await waitFor(() => {
+      expect(patches).toEqual([{ appearance: { typography: { fontFamily: 'serif' } } }]);
+    });
+
+    const fontSizeField = container.querySelector('[data-field="appearance.typography.fontSize"]');
+    if (!fontSizeField) throw new Error('appearance.typography.fontSize field not rendered');
+    await user.click(within(fontSizeField as HTMLElement).getByText('large'));
+
+    await waitFor(() => {
+      expect(patches.at(-1)).toEqual({ appearance: { typography: { fontSize: 'large' } } });
+    });
   });
 
   test('commits appearance.preview.autoOpen changes through binding.patch', async () => {

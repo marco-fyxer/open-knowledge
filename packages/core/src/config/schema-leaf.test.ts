@@ -45,6 +45,28 @@ describe('getLeafFieldMeta', () => {
     });
   });
 
+  test('returns metadata for user-scope appearance.typography leaves', () => {
+    const fontFamilyMeta = getLeafFieldMeta(ConfigSchema, [
+      'appearance',
+      'typography',
+      'fontFamily',
+    ]);
+    const fontSizeMeta = getLeafFieldMeta(ConfigSchema, ['appearance', 'typography', 'fontSize']);
+
+    expect(fontFamilyMeta).toEqual({
+      scope: 'user',
+      agentSettable: false,
+      defaultScope: 'user',
+      description: expect.any(String),
+    });
+    expect(fontSizeMeta).toEqual({
+      scope: 'user',
+      agentSettable: false,
+      defaultScope: 'user',
+      description: expect.any(String),
+    });
+  });
+
   test('returns metadata for the user-scope editor.wordWrap leaf', () => {
     const meta = getLeafFieldMeta(ConfigSchema, ['editor', 'wordWrap']);
     expect(meta).toEqual({

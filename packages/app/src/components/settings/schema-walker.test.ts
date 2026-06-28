@@ -66,6 +66,11 @@ describe('getFieldDefault against ConfigSchema', () => {
     expect(getFieldDefault(requireLeaf(['appearance', 'theme']))).toBeUndefined();
   });
 
+  test('returns defaults for appearance.typography fields', () => {
+    expect(getFieldDefault(requireLeaf(['appearance', 'typography', 'fontFamily']))).toBe('sans');
+    expect(getFieldDefault(requireLeaf(['appearance', 'typography', 'fontSize']))).toBe('medium');
+  });
+
   test('returns defaults for editor.wordWrap', () => {
     expect(getFieldDefault(requireLeaf(['editor', 'wordWrap']))).toBe(true);
   });

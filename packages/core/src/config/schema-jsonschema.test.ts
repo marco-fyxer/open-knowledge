@@ -49,6 +49,26 @@ const FIXTURES: Fixture[] = [
     shouldAccept: false,
   },
   {
+    name: 'appearance.typography.fontFamily=serif accepted',
+    input: { appearance: { typography: { fontFamily: 'serif' } } },
+    shouldAccept: true,
+  },
+  {
+    name: 'appearance.typography.fontFamily=display rejected',
+    input: { appearance: { typography: { fontFamily: 'display' } } },
+    shouldAccept: false,
+  },
+  {
+    name: 'appearance.typography.fontSize=large accepted',
+    input: { appearance: { typography: { fontSize: 'large' } } },
+    shouldAccept: true,
+  },
+  {
+    name: 'appearance.typography.fontSize=huge rejected',
+    input: { appearance: { typography: { fontSize: 'huge' } } },
+    shouldAccept: false,
+  },
+  {
     name: 'editor.wordWrap=false accepted',
     input: { editor: { wordWrap: false } },
     shouldAccept: true,
@@ -146,6 +166,12 @@ describe('loose-mode forgiveness', () => {
   test('appearance.theme defaults to UNSET', () => {
     const config = ConfigSchema.parse({});
     expect(config.appearance.theme).toBeUndefined();
+  });
+
+  test('appearance.typography defaults to sans medium', () => {
+    const config = ConfigSchema.parse({});
+    expect(config.appearance.typography.fontFamily).toBe('sans');
+    expect(config.appearance.typography.fontSize).toBe('medium');
   });
 
   test('editor.wordWrap defaults to true', () => {

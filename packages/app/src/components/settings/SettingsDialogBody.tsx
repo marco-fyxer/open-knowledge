@@ -100,6 +100,18 @@ const FIELDS_USER_PREFERENCES: FieldDef[] = [
     control: 'enum-toggle',
   },
   {
+    path: ['appearance', 'typography', 'fontFamily'],
+    label: msg`Document font`,
+    description: msg`Font family for rendered markdown documents.`,
+    control: 'enum-toggle',
+  },
+  {
+    path: ['appearance', 'typography', 'fontSize'],
+    label: msg`Document size`,
+    description: msg`Text size for rendered markdown documents.`,
+    control: 'enum-toggle',
+  },
+  {
     path: ['editor', 'wordWrap'],
     label: msg`Word wrap`,
     description: msg`Wrap long lines in the markdown source editor.`,

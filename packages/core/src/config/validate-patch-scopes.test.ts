@@ -64,6 +64,26 @@ describe('validatePatchScopes', () => {
     expect(violation?.actualScope).toBe('project-local');
   });
 
+  test('returns null for appearance.typography written by a user writer', () => {
+    expect(
+      validatePatchScopes(
+        { appearance: { typography: { fontFamily: 'serif', fontSize: 'large' } } },
+        'user',
+      ),
+    ).toBeNull();
+  });
+
+  test('returns SCOPE_VIOLATION for appearance.typography written by a project writer', () => {
+    const violation = validatePatchScopes(
+      { appearance: { typography: { fontFamily: 'mono' } } },
+      'project',
+    );
+    expect(violation?.code).toBe('SCOPE_VIOLATION');
+    expect(violation?.path).toEqual(['appearance', 'typography', 'fontFamily']);
+    expect(violation?.expectedScope).toBe('user');
+    expect(violation?.actualScope).toBe('project');
+  });
+
   test('returns null for editor.wordWrap written by a user writer', () => {
     expect(validatePatchScopes({ editor: { wordWrap: false } }, 'user')).toBeNull();
   });
